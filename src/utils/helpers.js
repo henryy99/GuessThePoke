@@ -28,19 +28,28 @@ export function getTileClass(char, index, state, isCurrentGuess) {
   return "bg-main-red"; // optional fallback
 }
 
-export const getKeyClass = (state, char) => {
-  const allGuesses = state.guesses.filter(Boolean).join("").toUpperCase();
+export const getKeyClass = (guesses, pokemonName, char) => {
+  const allGuesses = guesses.filter(Boolean).join("").toUpperCase();
 
   if (!allGuesses.includes(char)) return "";
 
-  const isCorrectSpot = state.guesses.some(
+  const isCorrectSpot = guesses.some(
     (guess) =>
-      guess &&
-      [...guess].some((c, i) => c === char && state.pokemonName[i] === char)
+      guess && [...guess].some((c, i) => c === char && pokemonName[i] === char)
   );
   if (isCorrectSpot) return "bg-green-main";
 
-  if (state.pokemonName.includes(char)) return "bg-yellow-main";
+  if (pokemonName.includes(char)) return "bg-yellow-main";
 
   return "bg-red-main";
+};
+
+export const getRandomProfilePicture = () => {
+  const path = [
+    "https://upload.wikimedia.org/wikipedia/en/2/28/Pok%C3%A9mon_Bulbasaur_art.png",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTlR2PWyiGV7Klp8zQr91-hxqqvGcK4BnfSw&s",
+    "https://www.pokemon.com/static-assets/content-assets/cms2/img/pokedex/detail/007.png",
+    "https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Pok%C3%A9mon_Charizard_art.png/250px-Pok%C3%A9mon_Charizard_art.png",
+  ];
+  return path[Math.floor(Math.random() * path.length)];
 };

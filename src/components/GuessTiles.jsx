@@ -8,7 +8,7 @@ function Line({ state, guess, isCurrentGuess }) {
     const className = getTileClass(char, i, state, isCurrentGuess);
     tiles.push(
       <span
-        className={`bg-[#e3e3e1] w-10 h-10  flex items-center justify-center border-0 border-gray-200 rounded-sm  text-2xl font-bold ${className}`}
+        className={`bg-[#e3e3e1] w-10 h-10  flex items-center justify-center border-1 border-${className} border-gray-200 rounded-sm text-2xl font-bold md:w-20 md:h-20 md:text-4xl ${className} transition-all duration-500`}
         key={i}
       >
         {char ? char.toUpperCase() : ""}

@@ -15,7 +15,7 @@ function Nav() {
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
   return (
-    <nav className="flex justify-between items-center py-4 px-5 w-full  shadow-sm ">
+    <nav className="flex justify-between items-center py-4 px-5 shadow-sm bg-white z-10">
       <Link to="/">
         <img src="/PokeGuess.png" alt="Poke guess logo" className="w-30" />
       </Link>

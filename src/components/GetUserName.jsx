@@ -1,21 +1,47 @@
-import { useState } from "react";
+import { useRef } from "react";
+import { useUser } from "../context/UserContext";
 
-function GetUserName({ onSetUser }) {
-  const [username, setUsername] = useState("");
+function GetUserName() {
+  const usernameRef = useRef();
+  const { setUser } = useUser();
+  function handleSubmitUsername(e) {
+    e.preventDefault();
+    if (!usernameRef.current.value) return;
+    setUser(usernameRef.current.value);
+  }
   return (
-    <div className="h-screen w-full flex items-center justify-center font-[Pokemon] text-white tracking-widest flex-col gap-5 start-screen">
-      <input
-        type="text"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        className="border-2 border-white  text-[#f25545]  p-2 mb-4 bg-white focus:outline-0 rounded-full text-center shadow-2xl"
-        placeholder="Enter your name"
+    <div className="w-[80%] h-[40%] bg-white shadow-lg rounded-md flex flex-col items-center justify-center gap-5 pb-5 max-w-[500px]">
+      <img
+        src="https://www.freeiconspng.com/uploads/3d-pokeball-transparent-12.png"
+        alt="Pokeball"
+        className="w-[85%]"
       />
-      <button
-        className="start-button px-8 py-2 rounded-full"
-        onClick={() => onSetUser(username)}
+      <form
+        className="w-full mx-auto text-center space-y-2.5 flex-1"
+        onSubmit={handleSubmitUsername}
+        name="getUser"
       >
-        Start
+        <input
+          ref={usernameRef}
+          type="text"
+          className="block shadow-md rounded-full text-lg py-2 w-[80%] mx-auto text-center"
+          placeholder="Enter your name"
+          name="username"
+          maxLength={10}
+        />
+        <p className="text-gray-400 text-sm">( Max 10 characters )</p>
+        <input
+          type="submit"
+          value="Play"
+          className="bg-red-main-300 border-0 text-white w-30 h-10 rounded-full text-xl hover:bg-red-main-100 font-pixel font-semibold cursor-pointer"
+          name="btn-submit"
+        />
+      </form>
+      <button
+        className=" text-red-main-300  hover:text-red-main-100 font-semibold cursor-pointer"
+        name="guest"
+      >
+        Play as guest
       </button>
     </div>
   );

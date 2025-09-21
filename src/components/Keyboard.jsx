@@ -9,31 +9,42 @@ function Keyboard() {
     ["Enter", ..."ZXCVBNM".split(""), "Backspace"],
   ];
 
-  const { state, dispatch } = usePokemon();
+  const {
+    isGameOver,
+    pokemonName,
+    wrongGuessesCount,
+    typedGuess,
+    guesses,
+    dispatch,
+  } = usePokemon();
+
   const handleClick = useCallback(
     (letter) => {
-      if (state.isGameOver) return;
-      if (state.typedGuess.length > state.pokemonName.length) return;
+      if (isGameOver) return;
+      if (typedGuess.length > pokemonName.length) return;
 
       if (letter === "Backspace") {
         dispatch({ type: "REMOVE_LAST_CHAR" });
         return;
       }
-      if (letter === "Enter") {
-        if (state.typedGuess.length < state.pokemonName.length) return;
 
-        if (state.typedGuess.toUpperCase() === state.pokemonName) {
-          dispatch({ type: "SET_GAME_OVER", payload: true });
+      if (letter === "Enter") {
+        if (typedGuess.length < pokemonName.length) return;
+
+        if (typedGuess.toUpperCase() === pokemonName) {
+          dispatch({ type: "GAME_OVER/SET", payload: true });
         }
         dispatch({ type: "ADD_GUESS" });
-        if (state.wrongGuessesCount === 4) {
-          dispatch({ type: "SET_GAME_OVER", payload: true });
+
+        if (wrongGuessesCount === 4) {
+          dispatch({ type: "GAME_OVER/SET", payload: true });
         }
         return;
       }
+
       dispatch({ type: "ADD_CHAR", payload: letter.toLowerCase() });
     },
-    [state, dispatch]
+    [isGameOver, pokemonName, wrongGuessesCount, typedGuess, dispatch]
   );
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -55,7 +66,7 @@ function Keyboard() {
   }, [handleClick]);
 
   return (
-    <div className="flex flex-col gap-2 items-center justify-center">
+    <div className="flex flex-col gap-2 items-center justify-center w-full max-w-[700px] mx-auto md:text-xl">
       {alphabet.map((letters) => (
         <div
           key={letters}
@@ -70,7 +81,8 @@ function Keyboard() {
                 key={letter}
                 className={`
                   bg-[#e3e3e1] flex-1 text-black font-bold h-10 rounded-md cursor-pointer ${getKeyClass(
-                    state,
+                    guesses,
+                    pokemonName,
                     letter
                   )}`}
                 onClick={() => handleClick(letter)}

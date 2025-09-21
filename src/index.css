@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -12,11 +14,18 @@
 red:rgba(240, 61, 66, 1)
 */
 @theme {
-  --color-red-main: var(--clr-red-main);
+  --color-red-main-100: #f03d43dd;
+  --color-red-main-300: #cd0e2b;
+  --color-red-main-500: #aa0014;
+  --color-red-main-700: #880000;
+  --color-red-main-900: #680000;
   --color-green-main: var(--clr-green-main);
   --color-yellow-main: var(--clr-yellow-main);
   --color-blue-main: var(--clr-blue-main);
   --color-blue-light: var(--clr-blue-light);
+  --font-roboto: "Roboto", sans-serif;
+  --font-pixel: "Pixelify Sans", sans-serif;
+
   --animate-slide-to-left: slideRightToLeft 3s ease-in;
   @keyframes slideRightToLeft {
     0% {
@@ -77,11 +86,11 @@ red:rgba(240, 61, 66, 1)
   position: absolute;
   width: 100%;
   height: 100%;
-  background-image: url("https://i.redd.it/7pnbiscd7rcb1.png");
-  background-size: cover;
+  background-image: url("https://cdn.vectorstock.com/i/500p/69/24/pokemon-go-pokeball-seamless-pattern-vector-23236924.jpg");
+  background-size: contain;
   background-position: center;
   z-index: -1;
-  opacity: 0.3;
+  opacity: 0.05;
 }
 @keyframes revealText {
   from {

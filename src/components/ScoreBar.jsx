@@ -1,16 +1,16 @@
 import { usePokemon } from "../context/PokemonContext";
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { useUser } from "../context/UserContext";
 
 function ScoreBar() {
-  const [score, setScore] = useState(0);
-  const { isGameOver, dispatch, fetchPokemon, wrongGuessesCount } =
-    usePokemon();
-  const { username, health, profile_pic_path, minusHealth } = useUser();
+  const { isGameOver, dispatch, fetchPokemon } = usePokemon();
+  const { username, health, profile_pic_path, currentScore } = useUser();
+
+  useEffect(() => {
+    if (health) return;
+  }, [health]);
 
   function handleClickNext() {
-    setScore((prev) => prev + 100 - wrongGuessesCount * 20);
-    if (wrongGuessesCount >= 5) minusHealth();
     fetchPokemon();
     dispatch({ type: "RESET_GAME" });
   }
@@ -28,7 +28,7 @@ function ScoreBar() {
           />
           <div>
             <h1>{username}</h1>
-            <h1 className=" ">Score: {score} </h1>
+            <h1 className=" ">Score: {currentScore} </h1>
             <div className="flex gap-1">
               {Array(health)
                 .fill(null)
@@ -47,7 +47,9 @@ function ScoreBar() {
         <button
           onClick={handleClickNext}
           className={`${
-            isGameOver ? "opacity-100" : "opacity-0"
+            isGameOver && health > 0
+              ? "opacity-100 translate-x-0"
+              : "opacity-0 -translate-y-100"
           } cursor-pointer bg-red-main-300 w-30 h-10 rounded-full text-white hover:bg-red-main-100 transition-all duration-500`}
           disabled={isGameOver ? false : true}
         >

@@ -19,7 +19,7 @@ function Keyboard() {
     dispatch,
   } = usePokemon();
 
-  console.log("Hello");
+  const { addScore, minusHealth } = useUser();
 
   const handleClick = useCallback(
     (letter) => {
@@ -38,6 +38,8 @@ function Keyboard() {
         dispatch({ type: "ADD_GUESS" });
         if (isCorrect || wrongGuessesCount === 4) {
           dispatch({ type: "GAME_OVER/SET", payload: true });
+          addScore(wrongGuessesCount);
+          if (!isCorrect) minusHealth();
         }
 
         return;
@@ -45,7 +47,15 @@ function Keyboard() {
 
       dispatch({ type: "ADD_CHAR", payload: letter.toLowerCase() });
     },
-    [isGameOver, pokemonName, wrongGuessesCount, typedGuess, dispatch]
+    [
+      isGameOver,
+      pokemonName,
+      wrongGuessesCount,
+      typedGuess,
+      dispatch,
+      minusHealth,
+      addScore,
+    ]
   );
   useEffect(() => {
     const handleKeyDown = (e) => {

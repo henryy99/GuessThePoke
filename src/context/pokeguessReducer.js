@@ -4,7 +4,7 @@ export const pokeguessInitialState = {
   currentGuessIndex: 0,
   guesses: Array(5).fill(null),
   hints: Array(4).fill(null),
-  isGameOver: true,
+  isGameOver: false,
   wrongGuessesCount: 0,
   pokemonSprite: "",
   isLoading: false,

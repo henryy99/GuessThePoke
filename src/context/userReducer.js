@@ -1,4 +1,4 @@
-const MAX_HEALTH = 5;
+const MAX_HEALTH = 2;
 
 export const userInitialState = {
   username: "",

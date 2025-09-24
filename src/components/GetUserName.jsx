@@ -9,15 +9,16 @@ function GetUserName() {
     if (!usernameRef.current.value) return;
     setUser(usernameRef.current.value);
   }
+
+  function handlePlayAsGuess() {
+    setUser("Guest");
+  }
   return (
-    <div className="w-[80%] h-[40%] bg-white shadow-lg rounded-md flex flex-col items-center justify-center gap-5 pb-5 max-w-[500px]">
-      <img
-        src="https://www.freeiconspng.com/uploads/3d-pokeball-transparent-12.png"
-        alt="Pokeball"
-        className="w-[85%]"
-      />
+    <div className="w-[80%] h-[50%] bg-white shadow-lg rounded-md flex flex-col items-center justify-center gap-5 pb-5 max-w-[500px]">
+      <img src="/pokeball.png" alt="pokeball" className="w-10" />
+      <h1 className="text-5xl uppercase">Guess them all</h1>
       <form
-        className="w-full mx-auto text-center space-y-2.5 flex-1"
+        className="w-full mx-auto text-center space-y-2.5 "
         onSubmit={handleSubmitUsername}
         name="getUser"
       >
@@ -40,6 +41,7 @@ function GetUserName() {
       <button
         className=" text-red-main-300  hover:text-red-main-100 font-semibold cursor-pointer"
         name="guest"
+        onClick={() => handlePlayAsGuess()}
       >
         Play as guest
       </button>

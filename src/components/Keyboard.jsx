@@ -1,6 +1,7 @@
 import { usePokemon } from "../context/PokemonContext";
 import { useEffect, useCallback, memo } from "react";
 import { getKeyClass } from "../utils/helpers";
+import { useUser } from "../context/UserContext";
 
 function Keyboard() {
   const alphabet = [
@@ -18,6 +19,8 @@ function Keyboard() {
     dispatch,
   } = usePokemon();
 
+  console.log("Hello");
+
   const handleClick = useCallback(
     (letter) => {
       if (isGameOver) return;
@@ -30,15 +33,13 @@ function Keyboard() {
 
       if (letter === "Enter") {
         if (typedGuess.length < pokemonName.length) return;
+        const isCorrect = typedGuess.toUpperCase() === pokemonName;
 
-        if (typedGuess.toUpperCase() === pokemonName) {
-          dispatch({ type: "GAME_OVER/SET", payload: true });
-        }
         dispatch({ type: "ADD_GUESS" });
-
-        if (wrongGuessesCount === 4) {
+        if (isCorrect || wrongGuessesCount === 4) {
           dispatch({ type: "GAME_OVER/SET", payload: true });
         }
+
         return;
       }
 

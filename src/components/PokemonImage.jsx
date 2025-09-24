@@ -14,7 +14,7 @@ function PokemonImage() {
   return (
     <>
       {isGameOver && isWin ? <Confetti /> : null}
-      <div className="mx-auto block transition-all space-y-2.5">
+      <div className="mx-auto block transition-all space-y-1">
         <img
           src={
             isGameOver && pokemonSprite
@@ -22,7 +22,7 @@ function PokemonImage() {
               : "https://png.pngtree.com/png-clipart/20230823/original/pngtree-pokemon-game-symbol-pikachu-play-picture-image_8234794.png"
           }
           alt="A pokemon"
-          className="w-60 transition-all duration-300"
+          className="w-53 transition-all duration-300"
         />
         <p
           className={`text-4xl tracking-widest transition-all duration-200 ${

@@ -11,14 +11,14 @@ export const initialState = {
 
 export function reducer(state, action) {
   switch (action.type) {
-    case "setPokemonName":
+    case "POKEMON_NAME/SET":
       return { ...state, pokemonName: action.payload.toUpperCase() };
-    case "SET_HINTS":
+    case "HINTS/SET":
       return {
         ...state,
         hints: state.hints.map((hint, index) => action.payload[index]),
       };
-    case "SET_GAME_OVER":
+    case "GAME_OVER/SET":
       return { ...state, isGameOver: action.payload };
     case "ADD_CHAR":
       if (state.typedGuess.length >= state.pokemonName.length) return state;
@@ -52,7 +52,7 @@ export function reducer(state, action) {
         isGameOver: false,
         wrongGuessesCount: 0,
       };
-    case "SET_SPRITE":
+    case "SPRITE/SET":
       return { ...state, pokemonSprite: action.payload };
     default:
       throw new Error(`Unknown action type: ${action.type}`);

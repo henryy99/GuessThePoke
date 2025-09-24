@@ -3,18 +3,25 @@ import Keyboard from "../components/Keyboard";
 import PokemonImage from "../components/PokemonImage";
 import GuessTiles from "../components/GuessTiles";
 import Hint from "../components/Hint";
-import { PokemonProvider } from "../context/PokemonContext";
+import { PokemonProvider, usePokemon } from "../context/PokemonContext";
+import { Spinner } from "react-bootstrap";
 
 function PokeGuessBody() {
+  const { isLoading } = usePokemon();
+
   return (
     <>
-      <PokemonProvider>
-        <ScoreBar />
-        <PokemonImage />
-        <Hint />
-        <GuessTiles />
-        <Keyboard />
-      </PokemonProvider>
+      <ScoreBar />
+      {isLoading ? (
+        <div>Loading</div>
+      ) : (
+        <>
+          <PokemonImage />
+          <Hint />
+          <GuessTiles />
+          <Keyboard />
+        </>
+      )}
     </>
   );
 }

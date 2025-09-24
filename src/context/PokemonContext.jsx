@@ -17,6 +17,7 @@ export function PokemonProvider({ children }) {
     typedGuess,
     pokemonName,
     isLoading,
+    currentGuessIndex,
   } = state;
 
   //Fetch pokemon function
@@ -83,6 +84,7 @@ export function PokemonProvider({ children }) {
         typedGuess,
         pokemonName,
         isLoading,
+        currentGuessIndex,
         dispatch,
         fetchPokemon,
       }}

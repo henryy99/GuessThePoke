@@ -7,7 +7,6 @@ function ScoreBar() {
   const { isGameOver, dispatch, fetchPokemon, wrongGuessesCount } =
     usePokemon();
   const { username, health, profile_pic_path, minusHealth } = useUser();
-  console.log(wrongGuessesCount);
 
   function handleClickNext() {
     setScore((prev) => prev + 100 - wrongGuessesCount * 20);
@@ -15,6 +14,7 @@ function ScoreBar() {
     fetchPokemon();
     dispatch({ type: "RESET_GAME" });
   }
+
   return (
     <div
       className={`pt-8 border-b-2 border-black pb-3 flex text-2xl justify-between  `}
@@ -47,10 +47,9 @@ function ScoreBar() {
         <button
           onClick={handleClickNext}
           className={`${
-            isGameOver
-              ? "translate-y-0 opacity-100"
-              : "-translate-y-40 opacity-0"
+            isGameOver ? "opacity-100" : "opacity-0"
           } cursor-pointer bg-red-main-300 w-30 h-10 rounded-full text-white hover:bg-red-main-100 transition-all duration-500`}
+          disabled={isGameOver ? false : true}
         >
           Next
         </button>

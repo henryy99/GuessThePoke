@@ -6,7 +6,7 @@ import { getRandomProfilePicture } from "../utils/helpers";
 export const UserContext = createContext();
 export function UserProvider({ children }) {
   const [state, dispatch] = useReducer(userReducer, userInitialState);
-  const { username, profile_pic_path, health } = state;
+  const { username, profile_pic_path, health, highestScore } = state;
 
   function setUser(name) {
     dispatch({ type: "USERNAME/SET", payload: name });
@@ -19,7 +19,14 @@ export function UserProvider({ children }) {
 
   return (
     <UserContext.Provider
-      value={{ username, profile_pic_path, health, setUser, minusHealth }}
+      value={{
+        username,
+        profile_pic_path,
+        health,
+        highestScore,
+        setUser,
+        minusHealth,
+      }}
     >
       {children}
     </UserContext.Provider>

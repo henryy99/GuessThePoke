@@ -78,6 +78,7 @@ red:rgba(240, 61, 66, 1)
   transform: scale(1.05);
   transition: all 0.3s ease-in-out;
 }
+
 .start-screen {
   position: relative;
 }

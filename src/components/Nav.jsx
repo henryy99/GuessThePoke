@@ -15,11 +15,11 @@ function Nav() {
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
   return (
-    <nav className="flex justify-between items-center py-4 px-5 shadow-sm bg-white z-10">
+    <nav className="flex justify-between items-center py-4 px-5 shadow-sm bg-white z-10 font-pixel">
       <Link to="/">
         <img src="/PokeGuess.png" alt="Poke guess logo" className="w-30" />
       </Link>
-      <ul className="md:flex gap-5 justify-around items-center link-text tracking-widest text-lg hidden">
+      <ul className="md:flex gap-5 justify-around items-center link-text tracking-widest text-lg hidden [&>li]:font-pixel pr-10">
         <li>
           <Link to="/pokeguess">Pokeguess</Link>
         </li>
@@ -33,19 +33,22 @@ function Nav() {
 
       <div
         ref={menuRef}
-        className={`top-0 right-0 flex flex-col gap-5 shadow-lg p-5 w-1/2 items-center md:hidden h-screen bg-white transition-transform duration-400 fixed  ${
+        className={`top-0 right-0 shadow-lg p-5 w-1/2 items-center md:hidden h-screen bg-white transition-transform duration-400 fixed z-100  ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <button className="animate-slide-to-left">
+        <button className="">
           <AiOutlineClose size={25} onClick={() => setIsOpen(false)} />
         </button>
-        <ul>
+        <ul className="flex flex-col gap-5 pt-10  justify-center items-center">
           <li>
             <Link to="/">Home</Link>
           </li>
           <li>
-            <Link to="/favorites">Favorite</Link>
+            <Link to="/pokeguess">Pokeguess</Link>
+          </li>
+          <li>
+            <Link to="/pokedex">Pokedex</Link>
           </li>
         </ul>
       </div>

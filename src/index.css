@@ -60,10 +60,6 @@ red:rgba(240, 61, 66, 1)
     0 100%
   );
 } */
-.link-text {
-  font-family: Pokemon;
-  color: red;
-}
 
 .start-button {
   border: 2px solid white;

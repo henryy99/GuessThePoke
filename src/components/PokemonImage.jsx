@@ -1,13 +1,8 @@
 import Confetti from "react-confetti";
 import { usePokemon } from "../context/PokemonContext";
 function PokemonImage() {
-  const {
-    pokemonSprite,
-    isGameOver,
-    wrongGuessesCount,
-    pokemonName,
-    isLoading,
-  } = usePokemon();
+  const { pokemonSprite, isGameOver, wrongGuessesCount, pokemonName } =
+    usePokemon();
 
   const isWin = wrongGuessesCount < 5;
 
